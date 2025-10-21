@@ -1,0 +1,72 @@
+System Design Overview for C2H5OH Application
+
+1. Purpose
+This document summarizes the architecture and design choices for the C2H5OH assignment web demo. It explains how the C++ programs are built, deployed, and exposed to a simple web UI for demonstration and grading.
+
+2. Components
+- C++ backends
+  - myletters: command-line program that accepts a single word and prints the sorted set of lowercase letters used.
+  - myemployees: command-line program that accepts two employee records (name, age, years of service, salary) and prints comparisons and derived metrics.
+
+- Web frontend
+  - `web/index.html` — main UI page that presents two tabs (myletters and myemployees).
+  - `web/js/main.js` — client-side logic: tab handling, form validation, and fetching results from the server endpoints.
+  - `web/css/style.css` — styling for the UI.
+
+- CGI bridge (Apache)
+  - The web server runs Apache2 with the `cgi` module enabled. Two CGI wrapper scripts accept HTTP query parameters, validate input, and execute the corresponding program under `/opt`.
+  - Example runtime paths: `/opt/prog1/prog1` and `/opt/prog2/prog2`.
+
+- Deployment and automation
+  - `config/deploy.sh` — installs binaries into `/opt`, copies web assets into `/var/www/myapp`, enables the Apache site and necessary modules (`cgi`, `rewrite`, `headers`), and optionally runs smoke tests.
+  - `config/smoke_test.sh` — simple curl-based checks that validate `/api/prog1` and `/api/prog2` return expected responses.
+
+3. Deployment layout and file locations
+- Source and build artifacts (repository):
+  - C++ sources: `backend/src/` (and subdirectories)
+  - Built local binaries (developer): `backend/bin/`
+  - Web assets (in-repo): `web/`
+  - Deployment helpers: `config/`
+
+- Installed (system) layout after `deploy.sh`:
+  - `/opt/prog1/prog1` — installed myletters binary
+  - `/opt/prog2/prog2` — installed myemployees binary
+  - `/var/www/myapp/` — web root with `index.html`, `js/main.js`, `css/` and `cgi-bin/` helper scripts
+
+4. Design rationale
+- On-demand execution
+  - The two C++ programs are short-lived, request-driven utilities. Instead of running them as daemons under systemd (which complicates argument passing and supervision), the design executes them on-demand using Apache CGI wrappers. This keeps the system simple, avoids background process management, and matches the professor's demo expectations.
+
+- Minimal surface area and permissions
+  - The deployed CGI scripts perform input validation and run the binaries with safe, positional arguments to avoid shell injection. The web root and CGI scripts are owned by `www-data` (or the web server user) to follow least-privilege. Binaries in `/opt` are owned by a deploy/admin user and installed with conservative filesystem permissions.
+
+- Repeatable deployment and smoke tests
+  - `config/deploy.sh` automates the installation steps and makes deployments reproducible. The `config/smoke_test.sh` script provides quick verification to ensure endpoints respond as expected after deployment.
+
+5. Security considerations
+- Input validation
+  - Basic client-side validation reduces accidental malformed requests. The CGI wrappers also validate input server-side before invoking the binaries.
+
+- Avoiding shell injection
+  - CGI scripts avoid unsafe shell interpolation; they use well-formed, quoted exec patterns and POSIX-safe character classes in validation. Where possible, arguments are passed directly to exec without invoking an intermediate shell.
+
+- File permissions
+  - Web assets are owned by `www-data` and are not writable by the web server process at runtime. Installed binaries are placed under `/opt` with read/execute permissions only for appropriate users.
+
+6. Testing and verification
+- Manual verification
+  - Use the browser to load `http://<host>/` and try both tabs. The UI displays output from the C++ programs and shows validation messages.
+
+- Automated smoke tests
+  - Run `./config/smoke_test.sh` to execute quick curl checks against the local server. Smoke test results are saved to `config/smoke_test_results.txt`.
+
+7. Maintenance and extension notes
+- To add new endpoints or features:
+  - Add or modify C++ sources under `backend/src/` and update the Makefile to build them to `backend/bin/`.
+  - Add new CGI wrappers under `web/cgi-bin/` (or adjust Apache vhost) and extend `config/deploy.sh` to install them and the binaries.
+
+- To revert to a different hosting model:
+  - If you later require persistent services (long-running), consider moving to a small FastCGI or reverse-proxy model or containerized services, but expect additional complexity in argument handling and supervision.
+
+8. Contact and authorship
+Designed and implemented by Spirit Ts'epang. For questions about the deploy process or to request UI improvements, see `config/README.md`.

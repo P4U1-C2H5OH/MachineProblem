@@ -1,0 +1,6 @@
+Smoke test started at: Tue 21 Oct 2025 02:37:23 PM SAST
+Checking prog1 -> http://localhost/api/prog1?word=hello
+OK: prog1
+Checking prog2 -> http://localhost/api/prog2?name1=Alice&age1=30&years1=5&salary1=50000&name2=Bob&age2=28&years2=3&salary2=45000
+OK: prog2
+Smoke test finished at: Tue 21 Oct 2025 02:37:23 PM SAST

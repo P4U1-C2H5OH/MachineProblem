@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C2H5OH</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="tab-switch" role="tablist">
+        <button type="button" class="tab-btn myletters active" role="tab" aria-selected="true">myletters</button>
+        <button type="button" class="tab-btn myemployees" role="tab" aria-selected="false">myemployees</button>
+    </div>
+    <div class="container">
+        <div class="form-box myletters">
+            <form action="">
+                <h1>myletters</h1>
+                <div class="input-box">
+                    <input type="text" name="word" placeholder="Word" id="p1word">
+                </div>
+                <button type="button" class="btn" id="run1">Submit</button>
+                <pre id="out1"></pre>
+            </form>
+        </div>
+        <div class="form-box myemployees">
+            <form action="" class="myemployees-form">
+                <div class="details-box">
+                    <div class="input-box">
+                        <h3>Employee A</h3>
+                        <input type="text" name="name" id="a_name" placeholder="Name" required>
+                        <input type="number" name="age" id="a_age" placeholder="Age" required>
+                        <input type="number" name="YoS" id="a_yos" placeholder="Years of Service" required>
+                        <input type="number" name="salary" id="a_salary" placeholder="Salary" required>
+                    </div>
+                    <div class="input-box">
+                        <h3>Employee B</h3>
+                        <input type="text" name="name" id="b_name" placeholder="Name" required>
+                        <input type="number" name="age" id="b_age" placeholder="Age" required>
+                        <input type="number" name="YoS" id="b_yos" placeholder="Years of Service" required>
+                        <input type="number" name="salary" id="b_salary" placeholder="Salary" required>
+                    </div>
+                </div>
+                <button type="button" class="btn" popovertarget="result-popover" id="run2">Submit</button>
+
+            </form>
+        </div>
+        <div class="toggle-box">
+            <div class="toggle-panel toggle-left">
+                <h1>About</h1>
+                <p>myletters is a compact command-line utility that accepts a single word and reports which alphabet
+                    letters appear in the input. Designed for clarity and accessibility, it prints an ordered list of
+                    used lowercase letters, making it ideal for quick text analysis and classroom demonstrations.
+                    Lightweight and robust, myletters handles typical input safely and is perfect for showcasing concise
+                    C++ tooling that pairs simple algorithms with clean I/O.</p>
+            </div>
+            <div class="toggle-panel toggle-right">
+                <h1>About</h1>
+                <p>myemployees is a concise command-line tool for comparing two employee records. Given two employee
+                    inputs (name, age, years of service, salary), it validates the data and computes summary comparisons
+                    — highlighting differences in tenure, salary, and derived metrics. Built for clarity and robust
+                    input handling, myemployees is an instructive demonstration of practical C++ I/O, validation, and
+                    lightweight business logic. It’s tidy, well-guarded against malformed input, and a neat piece of
+                    engineering that demonstrates attention to correctness.</p>
+            </div>
+        </div>
+    </div>
+    <div popover="manual" id="result-popover" class="result-popover">
+        <div class="result-content-wrapper">
+            <header class="result-header">
+                <button popovertarget="result-popover" popovertargetaction="hide" class="result-popover-close-btn"
+                    aria-label="Close Result" title="Close Result">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                        fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z">
+                        </path>
+                    </svg>
+                </button>
+            </header>
+            <section class="result-body">
+                <div class="result" id="out2"></div>
+            </section>
+        </div>
+    </div>
+    <!-- footer -->
+    <footer>
+        <p>Designed with love by<span>
+                <a href="https://github.com/P4U1-C2H5OH" target="_blank" rel="noopener"
+                    aria-label="Open Ts'epang's GitHub profile (opens in a new tab)">
+                    <span>github.com/P4U1-C2H5OH</span>
+                </a>
+            </span> &copy; 2025</p>
+
+    </footer>
+    <!-- end -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

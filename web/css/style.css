@@ -1,0 +1,339 @@
+@layer design-system;
+@import "https://unpkg.com/open-props" layer(design-system);
+
+:root {
+    --base: #3F5E3C;
+    --lighter: oklch(from var(--base) clamp(0, l + 0.22, 1) calc(c + 0.9) h);
+    --darker: oklch(from var(--base) clamp(0, l + 0.1, 1) calc(c + 0.54) h);
+    --complement: hsl(from var(--base) calc(h - 180) s l);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins';
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(110deg, var(--base), var(--complement));
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    width: 1048px;
+    height: 510px;
+    background: #fff;
+    border-radius: 30px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, .4);
+    overflow: hidden;
+    margin: 50px;
+}
+
+.form-box {
+    position: absolute;
+    right: 0;
+    width: 60%;
+    height: 100%;
+    background: #fff /*#c9d6ff*/;
+    display: flex;
+    align-items: center;
+    color: #333;
+    text-align: left;
+    padding: 76px;
+    z-index: 1;
+    transition: .6s ease-in-out .8s, visibility 0s .6s;
+}
+
+.container.active .form-box {
+    right: 35%;
+}
+
+form {
+    width: 100%;
+}
+
+.input-box {
+    position: relative;
+    margin: 28px 0;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 13px;
+    background: #eee;
+    border-radius: 15px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+    font-weight: 500;
+}
+
+.input-box input::placeholder {
+    color: #888;
+    font-weight: 400;
+}
+
+.btn {
+    width: 100px;
+    height: 48px;
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+    cursor: pointer;
+    margin-bottom: 28px;
+}
+
+pre {
+    width: 100%;
+    height: 142px;
+    background: #fff;
+    /* display: none; */
+}
+
+.form-box.myemployees {
+    width: 65%;
+    visibility: hidden;
+}
+
+.container.active .form-box.myemployees {
+    visibility: visible;
+}
+
+.myemployees-form {
+    position: relative;
+    flex-direction: row;
+    text-align: center;
+}
+
+.form-box.myemployees input {
+    margin-bottom: 24px;
+}
+
+.form-box.myemployees .input-box input {
+    width: 100%;
+}
+
+.form-box.myemployees .input-box {
+    display: flex;
+    flex-direction: column;
+    width: 230px;
+    margin: 0;
+}
+
+.details-box {
+    display: flex;
+    justify-content:space-between;  
+}
+
+.form-box.myemployees .btn {
+    margin-bottom: 0;
+}
+
+.form-box.myemployees h3 {
+    margin-bottom: 12px;
+}
+
+/* Tab Switch */
+.tab-switch {
+    position: absolute;
+    display: flex;
+    width: auto;
+    top: 112px;
+    margin-bottom: 24px;
+    background: transparent;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(63,94,60,0.04);
+    border: 1px solid #fff;
+}
+.tab-btn {
+    flex: 1;
+    padding: 14px 0;
+    font-size: 1.1em;
+    font-weight: 600;
+    border: none;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.6s ease-in-out;
+    outline: none;
+    width: 150px;
+}
+.tab-btn.active {
+    background: #D9D9D9;
+    color: var(--base);
+    box-shadow: 0 2px 8px rgba(63,94,60,0.08);
+    z-index: 1;
+    border-radius: 30px;
+    transition-delay: .6s;
+}
+.tab-btn:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+.toggle-box {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.toggle-box::before {
+    content: "";
+    position: absolute;
+    left: -60%;
+    width: 100%;
+    height: 100%;
+    background: var(--base);
+    border-radius: 150px;
+    z-index: 2;
+    transition: 1.2s ease-in-out;
+}
+
+.container.active .toggle-box::before {
+    left: 65%;
+}
+
+.toggle-panel {
+    position: absolute;
+    width: 40%;
+    height: 100%;
+    /* background: var(--base); */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    color: #fff;
+    z-index: 2;
+    transition: .6s ease-in-out;
+}
+
+.toggle-panel.toggle-right {
+    right: -40%;
+    transition-delay: .6s;
+    width: 35%;
+}
+
+.container.active .toggle-panel.toggle-right {
+    right: 0;
+    transition-delay: .8s;
+}
+
+.toggle-panel.toggle-left {
+    left: 0;
+    transition-delay: 1.2s;
+}
+
+.container.active .toggle-panel.toggle-left {
+    left: -40%;
+    transition-delay: .6s;
+}
+
+@layer layout {
+    .result-popover {
+    background-color: oklch(99% 0 287);
+    inline-size: 400px; /* fixed width */
+    block-size: 300px;  /* fixed height */
+    display: block;
+    border-radius: var(--radius-3) var(--radius-3) 0px 0px;
+    border-width: 0;
+    box-shadow: var(--shadow-6);
+    padding: 0;
+    /* start off-screen below and slide vertically to center by animating transform only */
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, 100vh); /* offscreen below (quicker) */
+    margin: 0;
+    z-index: 9999;
+    opacity: 0;
+    transition:transform 0.5s var(--ease-3), opacity 0.3s ease;
+    /* bottom: auto; */
+
+    /* --opacityOK  */
+    @media (prefers-reduced-transparency: no-preference) {
+        backdrop-filter: blur(70px);
+        background-color: oklch(99% 0 287/ 30%);
+    }
+
+    /* motionOK */
+    @media (prefers-reduced-motion: no-preference) {
+        animation: slide-out-down-dismiss 0.5s var(--ease-3);
+
+        &:popover-open {
+            /* Built-in animation from Open Props */
+            animation: var(--animation-slide-in-up);
+        }
+    }
+}
+
+/* move to center when open (works alongside the animation above) */
+.result-popover:popover-open {
+    /* center by moving translateY to -50% (vertical centering) and make visible */
+    transform: translate(-50%, -50%);
+    opacity: 1;
+}
+
+ @keyframes slide-out-down-dismiss {
+        from {
+            display: block;
+        }
+
+        to {
+            transform: translateY(100%);
+        }
+    }
+
+    .result-content-wrapper {
+        display: grid;
+        grid-template-rows: min-content 1fr;
+        block-size: 100%;
+    }
+
+    .result-header {
+        border-bottom: var(--border-size-1) solid var(--gray-4);
+        padding-block: 12px;
+        padding-inline: 12px;
+        display: grid;
+        place-items: center end;
+    }
+
+    .result-popover-close-btn {
+        display: inline-grid;
+        place-items: center;
+        padding: 0;
+        border-width: 0;
+        block-size: 44px;
+        inline-size: 44px;
+        border-radius: var(--radius-round);
+        cursor: pointer;
+        background-color: var(--stone-2);
+    }
+
+    .result-body {
+        display: grid;
+        grid-template-rows: 1fr min-content;
+        padding-block: var(--size-5);
+        padding-inline: var(--size-7);
+    }
+}
+
+/* # footer */
+footer {
+    position: absolute;
+    bottom: 0;
+    text-align: center;
+    padding: 40px;
+}
+footer p {
+  font-size: var(--p-font);
+  letter-spacing: 1px;
+}
